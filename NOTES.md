@@ -32,3 +32,7 @@ GSM4232569	Con 3 [s3]
 GSM4232570	NaIO3 1 [s4]
 GSM4232571	NaIO3 2 [s5]
 GSM4232572	NaIO3 3 [s6]
+
+# Версии matplotlib и sklearn 
+matplotlib 3.11.2
+sklearn 1.9.1
