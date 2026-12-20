@@ -19,7 +19,7 @@
 3. Контроль качества: boxplot по образцам, PCA. 
 4. Разница средних log2(CPM + 1) между группами (log2FC).
 
-## Резльтаты 
+## Результаты 
 ![boxplot](figures/boxplot.png)
 ![PCA](figures/pca.png)
 
