@@ -62,3 +62,20 @@ ax.set_xlabel(f"PC1 ({var[0]:.0f}%)")
 ax.set_ylabel(f"PC2 ({var[1]:.0f}%)")
 ax.set_title("PCA: control (синий) и NaIO3 (красный)")
 fig.savefig("figures/pca.png", dpi=150, bbox_inches="tight")
+
+
+
+control_cols = [s for s in log_cpm.columns if groups[s] == "control"]
+treated_cols = [s for s in log_cpm.columns if groups[s] == "NaIO3"]
+
+log2fc = log_cpm[treated_cols].mean(axis=1) - log_cpm[control_cols].mean(axis=1)
+
+result = log2fc.rename("log2fc").reset_index().merge(annot, on="GeneID")
+result["abs_log2fc"] = result["log2fc"].abs()
+top20 = result.sort_values("abs_log2fc", ascending=False).head(20)
+
+print(top20[["Symbol", "log2fc"]].round(2))
+print(result[result["Symbol"].isin(["HMOX1", "SLC7A11"])][["Symbol", "log2fc"]].round(2))
+
+os.makedirs("results", exist_ok=True)
+result.to_csv("results/log2fc.tsv", sep="\t", index=False)
